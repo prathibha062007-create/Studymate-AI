@@ -1,0 +1,207 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Student profile, preferences, and aggregate learning progress metrics.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 600 },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Telugu", "Hindi"], "maxLength": 20 },
+        "educationLevel": { "type": "string", "enum": ["School", "College", "Engineering", "Degree & Higher Ed", "Competitive Exams", "Professional Skills"], "maxLength": 40 },
+        "dailyGoalMinutes": { "type": "number" },
+        "totalStudyMinutes": { "type": "number" },
+        "totalSessions": { "type": "number" },
+        "completedQuizzes": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "subjectProgress": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "preferredLanguage", "educationLevel", "dailyGoalMinutes", "totalStudyMinutes", "totalSessions", "completedQuizzes", "streakDays", "subjectProgress", "createdAt", "updatedAt"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "An AI tutoring or doubt-solving conversation session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "mode": { "type": "string", "enum": ["tutor", "beginner", "doubt", "exam", "code", "doc"], "maxLength": 30 },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Hindi"], "maxLength": 20 },
+        "messageCount": { "type": "number" },
+        "lastMessagePreview": { "type": "string", "maxLength": 400 },
+        "isBookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "subject", "mode", "language", "messageCount", "lastMessagePreview", "isBookmarked", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message turn inside a study session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"], "maxLength": 20 },
+        "content": { "type": "string", "maxLength": 30000 },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Hindi"], "maxLength": 20 },
+        "mode": { "type": "string", "maxLength": 40 },
+        "isSaved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "sessionId", "role", "content", "language", "mode", "isSaved", "createdAt"]
+    },
+    "SavedNote": {
+      "title": "SavedNote",
+      "description": "AI-generated notes, summaries, saved answers, and bookmarked topics.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "kind": { "type": "string", "enum": ["note", "summary", "saved_answer", "bookmark"], "maxLength": 30 },
+        "content": { "type": "string", "maxLength": 40000 },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Hindi"], "maxLength": 20 },
+        "isBookmarked": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "subject", "kind", "content", "language", "isBookmarked", "createdAt", "updatedAt"]
+    },
+    "QuizRecord": {
+      "title": "QuizRecord",
+      "description": "Completed MCQ quiz attempt with questions, score, and explanations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 80 },
+        "topic": { "type": "string", "maxLength": 200 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Exam-Level"], "maxLength": 30 },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Hindi"], "maxLength": 20 },
+        "totalQuestions": { "type": "number" },
+        "score": { "type": "number" },
+        "percentage": { "type": "number" },
+        "status": { "type": "string", "enum": ["completed"], "maxLength": 20 },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subject", "topic", "difficulty", "language", "totalQuestions", "score", "percentage", "status", "questions", "createdAt"]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "Set of AI-generated study flashcards for spaced review.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "maxLength": 80 },
+        "topic": { "type": "string", "maxLength": 200 },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Hindi"], "maxLength": 20 },
+        "cards": { "type": "array" },
+        "masteredCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "subject", "topic", "language", "cards", "masteredCount", "createdAt", "updatedAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "Personalized study timetable generated for target subjects and exam dates.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "examDate": { "type": "string", "maxLength": 40 },
+        "dailyHours": { "type": "number" },
+        "subjects": { "type": "array" },
+        "scheduleMarkdown": { "type": "string", "maxLength": 30000 },
+        "slots": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "examDate", "dailyHours", "subjects", "scheduleMarkdown", "slots", "createdAt", "updatedAt"]
+    },
+    "StudyDocument": {
+      "title": "StudyDocument",
+      "description": "Uploaded PDF, DOCX, or TXT study material with extracted text and AI summary.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileType": { "type": "string", "enum": ["pdf", "docx", "txt"], "maxLength": 10 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "charCount": { "type": "number" },
+        "extractedText": { "type": "string", "maxLength": 50000 },
+        "summary": { "type": "string", "maxLength": 10000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "fileName", "fileType", "subject", "charCount", "extractedText", "summary", "createdAt"]
+    },
+    "LearningGoal": {
+      "title": "LearningGoal",
+      "description": "Daily student learning target.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "targetMinutes": { "type": "number" },
+        "completed": { "type": "boolean" },
+        "dateKey": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "subject", "targetMinutes", "completed", "dateKey", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, language/level settings, and overall progress stats."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Saved AI tutor and doubt-solver chat sessions."
+    },
+    "/users/{userId}/sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Individual messages within a study session."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/SavedNote" },
+      "description": "Generated notes, summaries, saved answers, and bookmarked topics."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/QuizRecord" },
+      "description": "Completed MCQ quizzes and explanations."
+    },
+    "/users/{userId}/flashcards/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "Flashcard decks generated by StudyMate AI."
+    },
+    "/users/{userId}/studyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/StudyPlan" },
+      "description": "Personalized study timetables."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/StudyDocument" },
+      "description": "Uploaded PDF/DOCX/TXT materials and extracted text."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/LearningGoal" },
+      "description": "Daily learning goals."
+    }
+  }
+}

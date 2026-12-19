@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth entrance animations using compositor properties only */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% {
+    opacity: 0.35;
+    transform: translateY(0px);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+.animate-fade-slide-up {
+  animation: fadeSlideUp 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.animate-typing-dot-1 {
+  animation: typingBounce 1.2s infinite ease-in-out 0s;
+}
+.animate-typing-dot-2 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.16s;
+}
+.animate-typing-dot-3 {
+  animation: typingBounce 1.2s infinite ease-in-out 0.32s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-slide-up,
+  .animate-gentle-float,
+  .animate-typing-dot-1,
+  .animate-typing-dot-2,
+  .animate-typing-dot-3 {
+    animation: none !important;
+  }
+}
+
+/* Clean Markdown prose formatting inside AI Tutor & Notes */
+.studymate-prose {
+  font-size: 0.95rem;
+  line-height: 1.68;
+}
+
+.studymate-prose h1,
+.studymate-prose h2,
+.studymate-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+  line-height: 1.3;
+}
+
+.studymate-prose h1 { font-size: 1.28rem; }
+.studymate-prose h2 { font-size: 1.12rem; }
+.studymate-prose h3 { font-size: 1rem; }
+
+.studymate-prose p {
+  margin-top: 0.5em;
+  margin-bottom: 0.65em;
+}
+
+.studymate-prose ul,
+.studymate-prose ol {
+  margin-top: 0.45em;
+  margin-bottom: 0.75em;
+  padding-left: 1.35em;
+}
+
+.studymate-prose ul { list-style-type: disc; }
+.studymate-prose ol { list-style-type: decimal; }
+.studymate-prose li { margin-bottom: 0.3em; }
+
+.studymate-prose pre {
+  margin: 0.85em 0;
+  padding: 0.9rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  background-color: #161829;
+  color: #E8ECFF;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+}
+
+.studymate-prose :not(pre) > code {
+  padding: 0.14rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.85em;
+  background-color: rgba(109, 93, 252, 0.1);
+  color: #4F3FE0;
+}
+
+.dark .studymate-prose :not(pre) > code {
+  background-color: rgba(167, 139, 250, 0.18);
+  color: #D8CCFF;
+}
+
+.studymate-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.85em 0;
+  font-size: 0.88rem;
+}
+
+.studymate-prose th,
+.studymate-prose td {
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.studymate-prose th {
+  background-color: rgba(139, 92, 246, 0.08);
+  font-weight: 600;
+}
+
+.studymate-prose blockquote {
+  margin: 0.75em 0;
+  padding: 0.65rem 1rem;
+  border-radius: 0.65rem;
+  background-color: rgba(59, 130, 246, 0.07);
+  border: 1px solid rgba(59, 130, 246, 0.18);
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.35rem 0;
+}

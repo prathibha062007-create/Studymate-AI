@@ -1,0 +1,6 @@
+{
+  "name": "StudyMate AI",
+  "description": "Your Personal AI Learning Assistant — master Mathematics, Physics, Chemistry, Computer Science, ECE, Programming, Digital Electronics, and English with Gemini-powered tutoring, notes, quizzes, flashcards, study plans, and document Q&A.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
